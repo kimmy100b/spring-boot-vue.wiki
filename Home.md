@@ -32,5 +32,5 @@
   - Maven
 
 # 개발 기록
-- [How To Create Project](/HowToCreateProject)
-- [How To Import Project](/HowToImportProject)
+- [How To Create Project](HowToCreateProject)
+- [How To Import Project](HowToImportProject)
