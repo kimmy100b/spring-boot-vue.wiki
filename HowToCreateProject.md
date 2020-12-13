@@ -2,6 +2,9 @@
 
 > Intellij 기준
 
+
+## Spring Boot
+
 - `Create New Project` 클릭
 - `Maven` 클릭
 - 프로젝트 `Name`(spring-boot-vue) 지정 후 `finish`
@@ -100,3 +103,104 @@
     }
     ```
     
+## Vue Js
+
+> - npm 설치 되어 있어야함
+
+- 터미널 창에서 아래 명령어 실행
+
+    ```
+    npm i -g @vue/cli
+    npm i -g @vue/cli-init
+    ```
+    
+    - Vue CLI
+        - 기본 vue 개발 환경을 설정해주는 도구
+        - 기본적인 vue 프로젝트 세팅을 해주기 때문에 폴더 구조, ESLint, build, webpack 설정 등에 대한 고민을 덜 수 있음
+        - CLI
+            - 명령 줄 인터페이스(CLI, Command Line Interface)
+            - 텍스트 터미널을 통해 사용자와 컴퓨터가 상호 작용하는 방식
+        - [자세히](https://cli.vuejs.org/)
+    - Vue CLI Init
+        - Template을 가져오기 위한 vue init 기능 제공
+    
+    ```
+    // spring boot project 루트에서 진행
+    vue init webpack frontend
+    ```
+    - `vue init template-name project-name`
+    - template
+        - vue-cli에서는 미리 세팅된 몇가지 템플릿을 제공함
+        - [자세히](https://github.com/vuejs-templates)
+        - 우린 이 중 `webpack` 템플릿을 사용해 `frontend` 라는 Vue Project 를 생성해줌
+
+- frontend 프로젝트(폴더)로 이동
+
+    ```
+    cd frontend
+    ```
+
+- Vue 실행
+
+    ```
+    npm run dev
+    ```
+
+## Connect Spring Boot And Vue Js
+
+> 왜 연동해야하는가?
+> - 연동하지 않으면Vue 를 이용해 client 쪽 페이지 구성을 바꿀 때 마다 매번 다시 build 하고, 나온 결과물들을 resources/static으로 이동하는 번거로운 작업을 해야함
+> - 개발 서버가 2개라 port 번호도 2개로 나뉘어 지는데, 실제 배포 환경에선 vue 로 작성한 코드들이 빌드되어 정적인 자원으로 바뀌고 요청 받는 서버는 spring 서버 하나가 됨
+> - Vue.js 서버에서 proxy 설정을 해서 spring으로 오게될 요청을 모두 Vue.js 서버에서 받고 Spring으로 보내는 설정을 하기로 함
+> - 추가로 배포를 편하게 하기 위해 Vue.js 코드의 build 결과물이 저장되는 타겟 디렉토리를 변경하도록 함
+
+- 터미널에서 아래 코드를 실행한다
+
+    ```
+    npm install request
+    npm install path
+    ```
+    
+    - `request`
+        - 프론트 쪽에서 백엔드 쪽으로 ajax 를 요청할 떄 사용할 모듈
+    - `path` 는 vue.config.js에서 빌드된 결과물을 떨어뜨릴 타겟디렉토리를 설정할 때 필요한 모듈
+
+- `frontend/config/index.js` 의 `build` 를 아래와 같이 수정한다.
+
+    ```
+    build: {
+        // Template for index.html
+        index: path.resolve(__dirname, '../../src/main/resources/static/index.html'),
+
+        // Paths
+        assetsRoot: path.resolve(__dirname, '../../src/main/resources/static'),
+    ```
+
+    - 위와 같이 설정해주면 Vue.js 에서 작성한 파일들이 build될때 `../../src/main/resources/static` 폴더에 담기게된다
+- `npm run build` 로 빌드. 빌드 시 `../../src/main/resources/static`에 정적 폴더와 파일이 결과물이 생성 될 것이다.
+
+> - `http://localhost:8080` 경로로 접근 시 Vue.js 서버 화면을 띄우고 싶다면 `GetMapping('/')`을 설정해 주면 된다.
+
+- `frontend/config/index.js` 의 `port` 을 아래와 같이 수정한다.
+    
+    ```
+    port: 3000
+    ```
+    
+    - Vue.Js 서버 포트를 3000으로 쓰기로 한다
+
+- `frontend/config/index.js` 의 `dev.proxyTable` 을 아래와 같이 수정한다.
+
+    ```
+    proxyTable: {
+      '/api': {
+        target: 'http://localhost:8080',
+        ws: true,
+        changeOrigin: true
+      }
+    },
+    ```
+
+    - `localhost:3000/api` 요청을 받으면 Spring 포트인 8080으로 넘어가게 하는 설정이다.
+
+- `npm start` 실행 시 3000 포트의 Vue.js 서버가 실행된다
