@@ -134,6 +134,11 @@
         - [자세히](https://github.com/vuejs-templates)
         - 우린 이 중 `webpack` 템플릿을 사용해 `frontend` 라는 Vue Project 를 생성해줌
 
+    > **UPDATE** 🚀
+    > - `vue init` 은 Vue CLI 2.x Template을 가져오기 위한 기능으로 legacy system이 되었다.
+    > - Vue CLI 3.x 로 프로젝트를 시작하려면 `vue create`를 사용해야한다.
+    > - [Vue CLI 3.x 와 Vue CLI 2.x 차이](AboutVueCli)
+
 - frontend 프로젝트(폴더)로 이동
 
     ```

@@ -28,7 +28,7 @@
   - Spring boot
   - Vue JS
 - Database
-  - MySQL 8.0.21
+  - MySQL 8
 - Build Tool
   - Maven
 
@@ -36,4 +36,3 @@
 
 - [How To Create Project](HowToCreateProject)
 - [How To Import Project](HowToImportProject)
-- [How To Connect DB](HowToConnectDB)
