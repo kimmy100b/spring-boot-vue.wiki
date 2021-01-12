@@ -22,15 +22,18 @@
   - Windows10
 - Programming Language
   - java 8
-  - Javascript
+  - Javascript(ES5/ES6)
+  - css
 - Framework
   - Spring boot
   - Vue JS
 - Database
-  - MySQL
+  - MySQL 8.0.21
 - Build Tool
   - Maven
 
 # 개발 기록
+
 - [How To Create Project](HowToCreateProject)
 - [How To Import Project](HowToImportProject)
+- [How To Connect DB](HowToConnectDB)
