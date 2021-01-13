@@ -53,6 +53,18 @@
         - lombok은 인텔리제이에서 사용 시 따로 plugin을 다운받아 줘야한다
             1. `File` -`Settings` 또는 `ctrl` + `alt` + `s` 로 `Settings` 창을 띄운다.
             2. Plugins 메뉴에서 lombok을 다운 받으면 끝~
+        
+    > **UPDATE** 🚀
+    > - `MyBatis`의 `resultType` 을 사용한다면 `@getter`, `@setter` 가 없어도 실행이 된다.
+    > - **이유** 
+    >   - DTO를 `resultType`로 설정하여 결과값을 가지고 올 때 리플렉션(reflection)이 실행된다.
+    >   - **리플렉션** 이란 구체적인 클래스 타입을 알지 못해도, 그 클래스의 메소드, 타입, 변수들에 접근할 수 있도록 해주는 자바 API이다.
+    >   - `Reflector` 클래스가 `resultType` 클래스에 대한 필터 정보와 getter/setter의 매핑정보를 만들어두고 이를 통해 바인딩 시 해당 필드를 찾는다!
+    >   - `Reflector` 가 필드나 메소드(getter/setter)보고 필드명 혹은 메소드(getter/setter)를 만들어내는 것이기 때문에 애매하게 필드명/메소드를 지으면(예를 들면, 필드명이 같은데 대소문자만 다른 경우, reflector가 대소문자를 무시하기 때문에 위험함) 매핑이 잘못될 수 있음
+    >   - [자세히](https://jasper-rabbit.github.io/posts/mybatis-refector/)
+    > -  **결론**
+    >    - DTO에 필드나 getter/setter 가 없어도 실행된다 하더라도 문제가 발생할 가능성이 높기 때문에 되도록 작성해주자!
+
 2. src 폴더에 내에 test 폴더를 생성한다.
 3. test 폴더 내에 package 를 생성한다(ex. dbTest)
     - 참조) [java 파일을 package 내에 정의해야하는 이유](https://blog.wanzargen.me/m/13)
@@ -98,7 +110,7 @@
     - `@Test`
         - JUnit Test임을 알리는 어노테이션
 
-6. 실행시켜보면 콘솔에 `com.mysql.cj.jdbc.ConnectionImpl@~`이라는 문구가 뜰 것이다. = DB 연결 성공!
+6. 실행시켜보면 콘솔에 `com.mysql.cj.jdbc.ConnectionImpl@~`이라는 문구가 뜰 것이다. = DB 연결 성공!🎉
 
 
 ## DB 연결
@@ -120,7 +132,7 @@
         - 어플리케이션에서 사용하는 여러가지 설정 값들을 어플리케이션의 밖이나 안에 정의할 수 있는 기능
         - 이 파일은 스프링 부트가 어플리케이션을 구동할 때 자동으로 로딩하는 파일이다.
         - `key` - `value` 형식으로 값을 정의하면 어플리케이션에서 참조하여 사용할 수 있다.
-        - 값을 참조할 땐 `@Value` 등을 사용하며 된다.
+        - 값을 참조할 땐 `@Value` 등을 사용하면 된다.
     - `allowPublicKeyRetrieval`
         - 클라이언트 옵션을 추가 하여 클라이언트가 서버에서 자동으로 공개 키를 요청할 수 있도록 한다.
         - default는 `false`
@@ -169,7 +181,7 @@
         > **Connection Pool**
         > - 기존 JDBC 은 클라이언트로부터 요청이 있을때마다 DB 서버에 연결하기 위해 `Connection` 객체를 얻음 (좋지 않는 성능이었음)
         > - 기존의 불편함을 해결하기 위한 것.
-        > - `Connection` 객체를 요청때마다 새엉하는 것이 아니라 웹 어플리케이션이 서비스 되지 전에 서버에서 미리 생성하여 준비한 다음 필요할 때 가져다 쓰는 것
+        > - `Connection` 객체를 요청때마다 생성하는 것이 아니라 웹 어플리케이션이 서비스 되기 전에 서버에서 미리 생성하여 준비한 다음 필요할 때 가져다 쓰는 것
 
         - 참고)
             - `@ConfigurationProperties`를 사용하지 않는다면 아래와 같이 구현할 수도 있다.
