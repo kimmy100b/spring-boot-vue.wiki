@@ -159,6 +159,25 @@
 > - Vue.js 서버에서 proxy 설정을 해서 spring으로 오게될 요청을 모두 Vue.js 서버에서 받고 Spring으로 보내는 설정을 하기로 함
 > - 추가로 배포를 편하게 하기 위해 Vue.js 코드의 build 결과물이 저장되는 타겟 디렉토리를 변경하도록 함
 
+> **UPDATE** 🚀
+> - 아래는 Vue Cli 2 기준이고 Vue Cli 3는 좀 다르게 해야함.
+> - `frontend` 폴더에 `vue.config.js` 파일을 생성 후 아래 코드를 통해 설정 가능
+> ```
+> module.exports = {  
+>  outputDir: "../src/main/resources/static",  
+>  indexPath: "../static/index.html",  
+>  devServer: {  
+>    proxy: "http://localhost:8080"  
+>  },  
+>  chainWebpack: config => {  
+>    const svgRule = config.module.rule("svg");    
+>    svgRule.uses.clear();    
+>    svgRule.use("vue-svg-loader").loader("vue-svg-loader");  
+>  }  
+>};
+> ```
+> - 이 후 `npm run build` 로 빌드 하면 된다.
+
 - 터미널에서 아래 코드를 실행한다
 
     ```
