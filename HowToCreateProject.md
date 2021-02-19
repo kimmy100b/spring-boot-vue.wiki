@@ -138,6 +138,8 @@
     > - `vue init` 은 Vue CLI 2.x Template을 가져오기 위한 기능으로 legacy system이 되었다.
     > - Vue CLI 3.x 로 프로젝트를 시작하려면 `vue create`를 사용해야한다.
     > - [Vue CLI 3.x 와 Vue CLI 2.x 차이](AboutVueCli)
+    > - `vue create` 설치 후 `npm run serve` 시 `Error: Cannot find module 'vue-loader-v16/package.json'` 이 에러가 난다면, npm 버전 문제이다.
+    > - npm을 업데이트하거나 `npm i --save-dev vue-loader-v16`로 해결 가능하다.
 
 - frontend 프로젝트(폴더)로 이동
 
@@ -163,17 +165,18 @@
 > - 아래는 Vue Cli 2 기준이고 Vue Cli 3는 좀 다르게 해야함.
 > - `frontend` 폴더에 `vue.config.js` 파일을 생성 후 아래 코드를 통해 설정 가능
 > ```
-> module.exports = {  
->  outputDir: "../src/main/resources/static",  
->  indexPath: "../static/index.html",  
->  devServer: {  
->    proxy: "http://localhost:8080"  
->  },  
->  chainWebpack: config => {  
->    const svgRule = config.module.rule("svg");    
->    svgRule.uses.clear();    
->    svgRule.use("vue-svg-loader").loader("vue-svg-loader");  
->  }  
+> module.exports = {
+>    outputDir: "../src/main/resources/static",  // 빌드 타겟 디렉토리
+>    devServer: {
+>        proxy: {
+>            '/api': {
+>                // '/api' 로 들어오면 포트 8081(스프링 서버)로 보낸다
+>                target: 'http://localhost:8081',
+>                ws: true,
+>                changeOrigin: true
+>            }
+>        }
+>    }
 >};
 > ```
 > - 이 후 `npm run build` 로 빌드 하면 된다.
